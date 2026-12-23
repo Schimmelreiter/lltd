@@ -21,7 +21,11 @@ flooded. Switches driven by DSA install such entries on their CPU port.
 .TP
 .BR \-i ", " \-\-interface " " \fIIF\fR
 Interface to answer on (repeatable). \fBauto\fR selects the interface of the
-IPv4 default route.
+IPv4 default route. An interface that does not exist yet or is down, and
+\fBauto\fR without a default route, are not errors:
+.B lltd
+waits and uses the interface as soon as it is there. It also takes an
+interface back after it went down or was removed and created again.
 .TP
 .BR \-H ", " \-\-hostname " " \fINAME\fR
 Machine name to report (default: host name up to the first dot, max. 16
@@ -79,6 +83,13 @@ SIGHUP reloads host name and addresses, SIGTERM/SIGINT stop the daemon
 Needs root or CAP_NET_RAW (and CAP_NET_ADMIN for FDB entries). During a
 topology test the interface is in promiscuous mode. QoS diagnostics (type
 of service 2) are not implemented.
+.PP
+Only one
+.B lltd
+can answer on an interface; a second one ends with an error. At start,
+entries from the LLTD address pool that a killed
+.B lltd
+left in the forwarding database of the bridge are removed.
 .SH SEE ALSO
 [MS-LLTD] Link Layer Topology Discovery (LLTD) Protocol, Microsoft Open
 Specifications.

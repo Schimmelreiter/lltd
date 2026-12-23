@@ -85,6 +85,22 @@ int sys_if_carrier(const char *ifname)
 	return buf[0] == '1';
 }
 
+int sys_if_up(const char *ifname)
+{
+	struct ifreq ifr;
+	int fd = socket(AF_INET, SOCK_DGRAM, 0);
+	int rc = -1;
+
+	if (fd < 0)
+		return -1;
+	memset(&ifr, 0, sizeof(ifr));
+	snprintf(ifr.ifr_name, sizeof(ifr.ifr_name), "%s", ifname);
+	if (ioctl(fd, SIOCGIFFLAGS, &ifr) == 0)
+		rc = (ifr.ifr_flags & IFF_UP) ? 1 : 0;
+	close(fd);
+	return rc;
+}
+
 int sys_bridge_vlan(const char *ifname, uint16_t *pvid)
 {
 	char buf[16];

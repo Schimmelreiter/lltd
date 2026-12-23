@@ -1,3 +1,4 @@
 /lltd
 /tests/test_lltd
 /tests/out/
+/tests/fuzz_lltd

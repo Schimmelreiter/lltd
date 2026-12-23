@@ -15,6 +15,8 @@ int sys_if_mac(const char *ifname, mac_t *mac);
 int sys_if_is_bridge(const char *ifname);
 int sys_if_is_wireless(const char *ifname);
 int sys_if_carrier(const char *ifname);
+/* 1 = administratively up, 0 = down, -1 = no such interface */
+int sys_if_up(const char *ifname);
 int sys_bridge_vlan(const char *ifname, uint16_t *pvid);    /* 1 if vlan filtering */
 
 /* Fills addresses, link speed, duplex and wireless data of info.

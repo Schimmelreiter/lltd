@@ -15,8 +15,12 @@ PIDFILE=/var/run/lltd.pid
 LLTD_OPTS="-i auto -w"
 [ -r /etc/default/lltd ] && . /etc/default/lltd
 
+# the PID file can be left over from a lltd that was killed: the process with
+# that number must be a lltd
 running() {
-	[ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null
+	[ -f "$PIDFILE" ] || return 1
+	pid=$(cat "$PIDFILE" 2>/dev/null)
+	[ -n "$pid" ] && [ "$(cat "/proc/$pid/comm" 2>/dev/null)" = lltd ]
 }
 
 case "$1" in
