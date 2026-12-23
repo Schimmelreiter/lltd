@@ -7,7 +7,7 @@ LICENSE = "GPL-3.0-or-later"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=1ebbd3e34237af26da5dc08a4e440464"
 
 SRC_URI = "git://github.com/Schimmelreiter/lltd.git;protocol=https;branch=master"
-SRCREV = "b3a3a74f0827f668d5dfaf3ac3be0225fb7d84e1"
+SRCREV = "853056d2f480085aa3bf2600ea178e7a56a840b9"
 PV = "1.0.1+git"
 
 # OE 5.1 and newer (UNPACKDIR, like oe-alliance 6.0); older releases: ${WORKDIR}/git
